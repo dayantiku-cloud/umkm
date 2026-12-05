@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>BelaBeli UMKM - Kecamatan Semen</title>
+  <meta name="description" content="Katalog Digital dan Pemesanan Produk UMKM Unggulan 12 Desa se-Kecamatan Semen, Kabupaten Kediri.">
+  <meta name="theme-color" content="#0D47A1">
+  
+  <!-- PWA Manifest & Icon -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Lambang_Kabupaten_Kediri.png/240px-Lambang_Kabupaten_Kediri.png">
+  <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Lambang_Kabupaten_Kediri.png/240px-Lambang_Kabupaten_Kediri.png">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0D2D62;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0D2D62 0%, #1976D2 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.4s ease;
+    }
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #F59E0B;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin-bottom: 14px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loader-title { font-size: 18px; font-weight: 700; letter-spacing: 0.5px; }
+    .loader-sub { font-size: 13px; color: #E2E8F0; margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+  <!-- Splash Screen saat memuat -->
+  <div id="loader">
+    <div class="spinner"></div>
+    <div class="loader-title">BelaBeli UMKM</div>
+    <div class="loader-sub">Kecamatan Semen • Kabupaten Kediri</div>
+  </div>
+
+  <!-- GANTI URL DI BAWAH INI DENGAN URL WEB APP (/exec) BELABELI -->
+  <iframe 
+    id="app-frame" 
+    src="TEMPEL_URL_WEB_APP_EXEC_DISINI" 
+    allow="geolocation; camera; microphone"
+    onload="hideLoader()">
+  </iframe>
+
+  <script>
+    function hideLoader() {
+      const loader = document.getElementById('loader');
+      if (loader) {
+        loader.style.opacity = '0';
+        setTimeout(() => loader.style.display = 'none', 400);
+      }
+    }
+
+    // Fallback hilangkan loader maksimal 4 detik
+    setTimeout(hideLoader, 4000);
+
+    // Registrasi Service Worker PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .catch(err => console.log('SW registration failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>

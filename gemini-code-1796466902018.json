@@ -1,0 +1,24 @@
+{
+  "name": "BelaBeli UMKM Kecamatan Semen",
+  "short_name": "BelaBeli Semen",
+  "description": "Katalog Digital & Belanja Produk UMKM 12 Desa se-Kecamatan Semen, Kabupaten Kediri",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0D2D62",
+  "theme_color": "#0D47A1",
+  "icons": [
+    {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Lambang_Kabupaten_Kediri.png/192px-Lambang_Kabupaten_Kediri.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Lambang_Kabupaten_Kediri.png/512px-Lambang_Kabupaten_Kediri.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
